@@ -24,15 +24,23 @@ type Props = {
 export default function IslandTileView({ tile }: Props) {
   const router = useRouter();
 
+  //if they click on a tile with a biome, navigate to biome detail screen
   const onPress = () => {
+    console.log('Tile data:', tile); // Check what tile actually contains
+    console.log('Tile ID:', tile.id);
+    console.log('Tile biome:', tile.biome);
+
+
     if (!tile.biome) return;
 
     // Navigate to biome detail screen
     router.push(`/biome/${tile.id}` as any); // 'as any' fixes TS typing for dynamic route
+    
   };
 
   return (
     <Pressable
+      //SHOWS TILE BASED ON BIOME TYPE
       style={[
         styles.tile,
         tile.biome ? styles[tile.biome] : styles.empty,
