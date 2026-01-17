@@ -8,7 +8,7 @@ import { IslandTile } from "../game/island";
 /*
 A. Visual Representation
 
-It draws the tile and shows what’s on it:
+It draws the tile and navigates to the right screen when you click/tap it
 
 If the tile is empty → shows a neutral color
 
@@ -52,10 +52,15 @@ export default function IslandTileView({ tile }: Props) {
 
       {/* Placeholder for creatures */}
       {tile.biome && (
-        <View style={styles.creaturePlaceholder}>
-          <Text style={styles.creatureText}>🐉</Text>
-        </View>
-      )}
+      <View style={styles.creaturePlaceholder}>
+        <Text style={styles.creatureText}>
+          {tile.biome === "meadow" && "🌱"}
+          {tile.biome === "ember" && "🔥"}
+          {tile.biome === "tide" && "🌊"}
+          {tile.biome === "gloom" && "🌑"}
+        </Text>
+      </View>
+)}
     </Pressable>
   );
 }
